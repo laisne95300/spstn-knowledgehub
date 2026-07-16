@@ -20,6 +20,14 @@ class DocumentMetadata:
 
     page_count: int = 0
     language: str = "unknown"
+    
+    extracted_text: str = ""
+
+    native_text_page_count: int = 0
+    scanned_page_count: int = 0
+
+    is_fully_scanned: bool = False
+    is_partially_scanned: bool = False
 
     title: str = ""
     author: str | None = None

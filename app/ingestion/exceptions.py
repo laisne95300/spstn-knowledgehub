@@ -12,3 +12,7 @@ class UnsupportedDocumentError(IngestionError):
 
 class EmptyDocumentError(IngestionError):
     """Le document est vide."""
+
+
+class PdfExtractionError(IngestionError):
+    """Une erreur est survenue pendant l'extraction d'un PDF."""

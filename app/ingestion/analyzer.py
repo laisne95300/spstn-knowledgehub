@@ -9,9 +9,17 @@ from .exceptions import (
 from .hashing import compute_sha256
 from .mime import detect_mime
 from .models import DocumentMetadata
+from .pdf import PdfExtractor
 
 
 class DocumentAnalyzer:
+    def __init__(
+        self,
+        *,
+        pdf_extractor: PdfExtractor | None = None,
+    ) -> None:
+        self.pdf_extractor = pdf_extractor or PdfExtractor()
+
     def analyze(
         self,
         file_path: str | Path,
@@ -34,7 +42,7 @@ class DocumentAnalyzer:
                 f"Le document est vide : {path.name}"
             )
 
-        return DocumentMetadata(
+        metadata = DocumentMetadata(
             filename=path.name,
             original_filename=original_filename or path.name,
             path=path,
@@ -45,3 +53,32 @@ class DocumentAnalyzer:
             source=source,
             access_level=access_level,
         )
+
+        if path.suffix.lower() == ".pdf":
+            self._enrich_pdf_metadata(
+                metadata=metadata,
+                path=path,
+            )
+
+        return metadata
+
+    def _enrich_pdf_metadata(
+        self,
+        *,
+        metadata: DocumentMetadata,
+        path: Path,
+    ) -> None:
+        result = self.pdf_extractor.extract(path)
+
+        metadata.page_count = result.page_count
+        metadata.extracted_text = result.text
+        metadata.native_text_page_count = result.native_text_page_count
+        metadata.scanned_page_count = result.scanned_page_count
+        metadata.is_fully_scanned = result.is_fully_scanned
+        metadata.is_partially_scanned = result.is_partially_scanned
+
+        if result.title:
+            metadata.title = result.title
+
+        if result.author:
+            metadata.author = result.author
