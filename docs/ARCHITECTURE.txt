@@ -1,0 +1,47 @@
+# Architecture
+
+Le projet suit les principes :
+
+- Domain Driven Design
+- Clean Architecture
+- SOLID
+
+## Modules
+
+Core
+
+Documents
+
+Ingestion
+
+Search
+
+AI
+
+Administration
+
+Connectors
+
+## Technologies
+
+Python 3.14
+
+FastAPI
+
+PostgreSQL
+
+SQLAlchemy
+
+Pydantic
+
+React
+
+TypeScript
+
+Ollama
+
+PyMuPDF
+
+Tesseract
+
+pgvector

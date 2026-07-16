@@ -1,0 +1,19 @@
+# ADR-0001
+
+## Titre
+
+Adoption de Domain Driven Design
+
+## Statut
+
+Acceptée
+
+## Décision
+
+Le projet utilisera DDD.
+
+Le domaine métier ne dépendra jamais des frameworks.
+
+Les services d'application dépendront du domaine.
+
+Les adaptateurs (PDF, OCR, SharePoint…) implémenteront les interfaces définies par le domaine.

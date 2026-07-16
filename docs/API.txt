@@ -1,0 +1,9 @@
+POST apiauthlogin
+
+GET apidocuments
+
+POST apidocuments
+
+DELETE apidocuments{id}
+
+POST apichat

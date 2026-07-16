@@ -1,0 +1,43 @@
+# SPSTN KnowledgeHub
+
+## Vision
+
+Développer une GED conversationnelle moderne destinée à l'ensemble des collaborateurs de SPSTN.
+
+## Version 0.1
+
+- Authentification locale
+- Gestion documentaire
+- Import de documents
+- Détection des doublons
+- Versionnement
+
+## Version 0.2
+
+- Moteur documentaire
+- Extraction PDF
+- OCR
+- Métadonnées
+- Résumés
+
+## Version 0.3
+
+- Recherche plein texte
+- PostgreSQL
+- pgvector
+
+## Version 0.4
+
+- Chatbot RAG
+- Citations
+- Historique
+
+## Version 0.5
+
+- Connecteur Samba
+- Connecteur SharePoint
+- Connecteur Qualineo
+
+## Version 1.0
+
+Première version de production
